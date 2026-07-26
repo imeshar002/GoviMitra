@@ -1,0 +1,79 @@
+### Each block below is ONE request, separated by ###.
+
+GET http://localhost:8080/api/market/crops
+
+### 2. Log in as the seeded farmer
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "anura@govimitra.lk",
+  "password": "secure123"
+}
+
+### 3. Log in as the seeded buyer
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "procurement@keells.lk",
+  "password": "buyer123"
+}
+
+### 4. Create a forward contract - use YOUR actual farmer/buyer/crop IDs
+POST http://localhost:8080/api/contracts/create
+Content-Type: application/json
+
+{
+  "farmerId": 2,
+  "buyerId": 3,
+  "cropListingId": 2,
+  "agreedPricePerKg": 220
+}
+
+### 5. Sign a contract (use a real contract id)
+PUT http://localhost:8080/api/contracts/sign/1
+
+### 6. View the village officer's pending alert queue
+GET http://localhost:8080/api/alerts/village/VILL-DAM-04
+
+### 7. Resolve an alert (use a real alert id)
+PUT http://localhost:8080/api/alerts/resolve/1
+
+### 8. Escalate an alert from ARPA to AI (use a real alert id)
+PUT http://localhost:8080/api/alerts/escalate/2
+
+### 9. Trigger a fresh alert
+GET http://localhost:8080/api/alerts/monitor?cropId=1&humidity=88&villageCode=VILL-DAM-04
+
+### 10. Try to log in with a wrong password (should return a clean 401, not a crash)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "anura@govimitra.lk",
+  "password": "wrongpassword"
+}
+
+### 11. Trigger force majeure on a contract that has NEVER had it triggered before
+PUT http://localhost:8080/api/contracts/force-majeure/2
+
+### 12. View the insurance claim that was filed (same contract id as #11)
+GET http://localhost:8080/api/insurance/claim/2
+
+### 13. Try to register with invalid data - should get a clean 400 listing
+
+POST http://localhost:8080/api/auth/register-farmer
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email",
+  "password": "123",
+  "district": "Kandy",
+  "landExtentAcre": -5
+}
+
+### 14. Try to sign contract 1 AGAIN - it's already SIGNED from test #5,
+
+PUT http://localhost:8080/api/contracts/sign/1

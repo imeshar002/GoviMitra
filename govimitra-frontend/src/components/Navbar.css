@@ -1,0 +1,245 @@
+
+.navbar {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 1100px;
+    z-index: 200;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1.4rem;
+    gap: 1rem;
+
+    background: rgba(8, 22, 13, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(62, 180, 90, 0.15);
+    border-radius: 999px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+
+    transition: all 0.3s ease;
+}
+
+
+.navbar--scrolled {
+    top: 6px;
+    padding: 0.45rem 1.1rem;
+    background: rgba(4, 12, 7, 0.90);
+    border-color: rgba(62, 180, 90, 0.1);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+
+
+.navbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--green-200);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.navbar__brand-icon {
+    font-size: 1.25rem;
+    transition: transform 0.3s ease;
+}
+.navbar__brand:hover .navbar__brand-icon { transform: rotate(-8deg) scale(1.1); }
+
+
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+    flex-wrap: wrap;
+}
+
+.navbar__link {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.navbar__link:hover {
+    color: var(--text-primary);
+    background: rgba(62, 180, 90, 0.08);
+}
+.navbar__link--active {
+    color: var(--green-200);
+    background: rgba(39, 128, 63, 0.15);
+    border: 1px solid rgba(62, 180, 90, 0.2);
+}
+
+
+.navbar__cta {
+    background: var(--green-600);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.42rem 1.1rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+.navbar__cta:hover {
+    background: var(--green-500);
+    transform: translateY(-1px);
+}
+
+
+.navbar__user {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(62,180,90,0.12);
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+}
+.navbar__avatar {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-500), var(--green-700));
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+.navbar__user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.navbar__user-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+.navbar__role-badge {
+    font-size: 0.62rem;
+    color: var(--green-300);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+
+.navbar__logout {
+    background: #e43939; 
+    border: 1px solid #e43939;
+    color: #ffffff; 
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.navbar__logout:hover {
+    background: #da1515;
+    color: #ffffff;
+}
+
+
+.navbar__notif-wrap { position: relative; }
+.navbar__notif-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    position: relative;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.navbar__notif-btn:hover {
+    color: var(--text-primary);
+    background: rgba(62, 180, 90, 0.08);
+}
+.navbar__bell-badge {
+    background: #ff1744;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    min-width: 20px;
+    height: 20px;
+    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 10px rgba(255, 23, 68, 0.8);
+    animation: pulseNotif 2s infinite;
+}
+
+@keyframes pulseNotif {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 23, 68, 0.7); }
+    70% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(255, 23, 68, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 23, 68, 0); }
+}
+
+
+.navbar__notif-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 320px;
+    background: rgba(6, 18, 10, 0.97);
+    border: 1px solid rgba(62,180,90,0.15);
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.6);
+    z-index: 300;
+    max-height: 380px;
+    overflow-y: auto;
+    animation: fadeUp 0.18s ease;
+}
+.navbar__notif-header {
+    padding: 0.9rem 1.1rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--green-300);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(62,180,90,0.1);
+}
+.navbar__notif-empty {
+    color: var(--text-muted);
+    padding: 1.1rem;
+    font-size: 0.875rem;
+}
+.navbar__notif-item {
+    padding: 0.75rem 1.1rem;
+    border-bottom: 1px solid rgba(62,180,90,0.07);
+    transition: background 0.15s;
+}
+.navbar__notif-item:last-child { border-bottom: none; }
+.navbar__notif-item:hover { background: rgba(39,128,63,0.05); }
+.navbar__notif-item--unread { background: rgba(39,128,63,0.06); }
+.navbar__notif-type { font-size: 0.65rem; color: var(--green-400); text-transform: uppercase; letter-spacing: 0.07em; font-weight: 700; }
+.navbar__notif-item p { color: var(--text-primary); font-size: 0.84rem; margin: 0.15rem 0; line-height: 1.4; }
+.navbar__notif-item small { color: var(--text-muted); font-size: 0.72rem; }
+
+
+body { padding-top: 78px; }
